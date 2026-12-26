@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เชิญร่วมงาน ClixTourAgency</title>
+<meta name="description" content="งานสาธิตระบบบริหารจัดการธุรกิจท่องเที่ยว ClixTourAgency รอบแรก 10 บริษัท ลงทะเบียนได้ที่นี่">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* Layout idea: ledger-style page. Left-aligned editorial column, registration card pinned beside the hero, screenshots shown in window frames. */
+:root{
+  --ink:#12112a;
+  --ink-soft:#4d4f6b;
+  --paper:#f3f5fa;
+  --card:#ffffff;
+  --brand:#3b2fd0;
+  --brand-deep:#1d1668;
+  --sun:#ffc21a;
+  --line:#dde1ee;
+  --ok:#0f8a5f;
+  --display:"Anuphan","IBM Plex Sans Thai",system-ui,sans-serif;
+  --body:"IBM Plex Sans Thai","Anuphan",system-ui,sans-serif;
+  --radius:10px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{font:600 13px/1 var(--body);letter-spacing:.08em;color:var(--brand);text-transform:uppercase}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(243,245,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:700 20px var(--display);letter-spacing:-.01em;text-decoration:none}
+.logo b{color:var(--brand)}
+.logo span{font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;padding:12px 22px;font:600 16px var(--body);cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:#ffd04d}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-brand:hover{background:var(--brand-deep)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+
+/* hero */
+.hero{padding:56px 0 72px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:start}
+.hero h1{font-size:clamp(38px,5.6vw,68px);letter-spacing:-.02em;margin:18px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink-soft);max-width:34em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.pair figure{margin:0;position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:var(--line)}
+.pair img{width:100%;height:100%;object-fit:cover}
+.pair figcaption{position:absolute;left:0;bottom:0;padding:8px 14px;font:600 14px var(--body);background:var(--ink);color:#fff;border-top-right-radius:var(--radius)}
+.pair figure:last-child figcaption{background:var(--sun);color:var(--ink)}
+
+/* registration card */
+.reg{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:28px;box-shadow:8px 8px 0 var(--ink);position:sticky;top:84px}
+.reg h2{font-size:24px}
+.reg .sub{color:var(--ink-soft);font-size:15px;margin:6px 0 20px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label,.field legend{font:600 14px var(--body);padding:0}
+.field input[type=text],.field input[type=tel]{width:100%;font:400 17px var(--body);padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.field input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(59,47,208,.18)}
+fieldset.field{border:0;margin:0 0 16px;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;border:1.5px solid var(--line);border-radius:8px;padding:11px 0;font:500 16px var(--body);cursor:pointer}
+.seg input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--sun);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.reg .btn{width:100%;padding:15px 22px;font-size:17px}
+.fine{font-size:13px;color:var(--ink-soft);margin-top:12px}
+.msg{margin-top:14px;font-size:15px}
+.msg[hidden]{display:none}
+.msg.ok{background:#e4f6ee;border-left:4px solid var(--ok);padding:12px 14px;border-radius:4px}
+.msg.fallback{background:#fff6dc;border-left:4px solid var(--sun);padding:12px 14px;border-radius:4px}
+.msg .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg .btn{width:auto;padding:9px 16px;font-size:15px}
+.seats{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink-soft)}
+.dots{display:flex;gap:4px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--sun);border:1.5px solid var(--ink)}
+
+/* section scaffolding */
+section.block{padding:84px 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px 56px;align-items:end;margin-bottom:44px}
+.head h2{font-size:clamp(28px,3.8vw,44px);letter-spacing:-.015em;margin-top:12px}
+.head p{color:var(--ink-soft)}
+
+/* before / after ledger */
+.ledger{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
+.ledger .row{display:grid;grid-template-columns:1fr 1fr}
+.ledger .row>div{padding:20px 26px}
+.ledger .row>div+div{border-left:1.5px solid var(--ink);background:#f1efff;font-weight:500}
+.ledger .row+.row{border-top:1px solid var(--line)}
+.ledger .row:first-child>div{font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase;padding-block:12px;background:var(--ink);color:#fff}
+.ledger .row:first-child>div+div{background:var(--brand)}
+.ledger .row>div:first-child{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(18,17,42,.28)}
+.ledger .row:first-child>div:first-child{text-decoration:none;color:#fff}
+.ledger .row:nth-child(n+2)>div+div::before{content:"→ ";color:var(--brand);font-weight:700}
+.claim{margin-top:20px;font:600 20px var(--display);display:flex;align-items:center;gap:12px}
+.claim::before{content:"";width:36px;height:4px;background:var(--sun);border-radius:2px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border:1.5px solid var(--ink);border-radius:14px;background:var(--card);overflow:hidden}
+.three>div{padding:24px 26px}
+.three>div+div{border-left:1.5px solid var(--ink)}
+.three h3{font-size:19px;margin-bottom:6px}
+.three p{font-size:15.5px;color:var(--ink-soft)}
+
+/* showcase */
+.show{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center;padding:40px 0}
+.show+.show{border-top:1px solid var(--line)}
+.show.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.show.flip .txt{order:2}
+.num{font:700 15px var(--display);color:var(--brand);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.num::after{content:"";width:40px;height:2px;background:var(--brand)}
+.show h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.01em;margin-bottom:10px}
+.show .txt p{color:var(--ink-soft);max-width:30em}
+.win{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 rgba(18,17,42,.14)}
+.win .chrome{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1.5px solid var(--ink);background:#eceffa}
+.win .chrome i{width:9px;height:9px;border-radius:50%;background:var(--ink);opacity:.25}
+.win button.zoom{all:unset;display:block;cursor:zoom-in;width:100%}
+.win img{width:100%;height:auto}
+.win .zoom-hint{display:block;padding:8px 14px;font:500 13px var(--body);color:var(--ink-soft);border-top:1px solid var(--line);background:#fff}
+.stack{display:grid;gap:16px}
+.line-msg{background:#d8f0d2;border-radius:6px 18px 18px 18px;padding:18px 20px;font-size:15.5px;line-height:1.6;max-width:460px;border:1.5px solid var(--ink);box-shadow:6px 6px 0 rgba(18,17,42,.14)}
+.line-msg .who{font:600 13px var(--body);color:#2f6a2b;margin-bottom:8px;display:block}
+.line-msg b{font-weight:600}
+.note{font-size:14px;color:var(--ink-soft);margin-top:24px}
+
+/* agenda */
+.agenda{background:var(--ink);color:#fff}
+.agenda .head p{color:#b9bbd6}
+.agenda .eyebrow{color:var(--sun)}
+.total{font:700 clamp(56px,9vw,112px)/.9 var(--display);letter-spacing:-.03em}
+.total small{font:600 22px var(--body);letter-spacing:0;margin-left:8px;color:var(--sun)}
+.tl{display:grid;grid-template-columns:10fr 50fr 15fr;gap:6px;margin-top:40px}
+.tl>div{border-top:6px solid var(--sun);padding-top:14px}
+.tl>div:nth-child(2){border-color:#fff}
+.tl>div:nth-child(3){border-color:#8a84ff}
+.tl b{font:700 clamp(26px,3.4vw,40px)/1 var(--display);display:block}
+.tl span{display:block;margin-top:8px;font-size:15.5px;color:#d5d6ea}
+
+/* details + faq */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1.5px solid var(--ink);border-radius:14px;background:var(--card);overflow:hidden}
+.facts>div{padding:26px 28px}
+.facts>div+div{border-left:1.5px solid var(--ink)}
+.facts dt{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.facts dd{margin:8px 0 0;font:700 24px/1.3 var(--display)}
+.chip{display:inline-block;margin-top:10px;font:600 13px var(--body);padding:4px 10px;border-radius:99px;background:var(--sun);color:var(--ink)}
+.faq{margin-top:48px;border-top:1.5px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 4px;font:600 19px var(--display);display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 28px/1 var(--body);color:var(--brand);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 4px 22px;color:var(--ink-soft);max-width:42em}
+
+/* closing */
+.closing{background:var(--brand);color:#fff;padding:72px 0}
+.closing .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.closing h2{font-size:clamp(28px,4vw,46px);max-width:16em}
+footer{padding:28px 0 90px;font-size:14px;color:var(--ink-soft)}
+
+/* mobile sticky cta */
+.sticky-cta{display:none}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
+dialog::backdrop{background:rgba(18,17,42,.8)}
+dialog .shell{position:relative;background:#fff;border-radius:12px;padding:14px}
+dialog img{width:100%;height:auto;max-height:82vh;object-fit:contain}
+dialog .x{position:absolute;right:10px;top:10px;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px var(--body);cursor:pointer}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .reg{position:static}
+  .head{grid-template-columns:minmax(0,1fr);gap:14px}
+  .show,.show.flip{grid-template-columns:minmax(0,1fr);gap:24px}
+  .show.flip .txt{order:0}
+  .three{grid-template-columns:minmax(0,1fr)}
+  .three>div+div{border-left:0;border-top:1.5px solid var(--ink)}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px;background:rgba(243,245,250,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .sticky-cta .btn{width:100%}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section.block{padding:56px 0}
+  .hero{padding:32px 0 48px}
+  .ledger .row>div{padding:14px 16px;font-size:15px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts>div+div{border-left:0;border-top:1.5px solid var(--ink)}
+  .tl{grid-template-columns:1fr;gap:20px}
+  .reg{padding:22px;box-shadow:5px 5px 0 var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>Clix</b><span>TourAgency</span></a>
+    <a class="btn btn-sun" href="#register">ลงทะเบียน</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">งานสาธิตระบบ · รอบแรก 10 บริษัท</p>
+      <h1>วันนี้หมดไปกับ<em>การขาย</em>หรือการแก้เอกสาร?</h1>
+      <p class="lead">มีเวลาโทรและแชทกับลูกค้ามากขึ้น เรามาแนะนำระบบบริหารจัดการธุรกิจท่องเที่ยวที่ทำให้งานเอกสารเบาลง</p>
+      <div class="pair">
+        <figure><img src="https://touragency.clixworks.co/invite/before.webp" alt="เจ้าของเอเจนซี่นั่งเครียดหน้าคอมตอนกลางคืน กองเอกสารสูง มีสายลูกค้าโทรเข้า" width="864" height="606"><figcaption>ติดอยู่กับเอกสาร</figcaption></figure>
+        <figure><img src="https://touragency.clixworks.co/invite/after.webp" alt="คนเดียวกันจูงมือลูกเดินห้าง พร้อมคุยโทรศัพท์" width="863" height="606"><figcaption>มีเวลาให้ลูก และยังขายได้</figcaption></figure>
+      </div>
+    </div>
+
+    <aside class="reg" id="register" aria-labelledby="reg-title">
+      <h2 id="reg-title">ลงทะเบียนร่วมงาน</h2>
+      <p class="sub">กรอก 4 ช่อง ใช้เวลาไม่ถึงนาที</p>
+      <form id="regform" novalidate>
+        <div class="field"><label for="company">ชื่อบริษัท</label><input id="company" name="company" type="text" autocomplete="organization" required></div>
+        <div class="field"><label for="contact">ชื่อผู้ติดต่อ</label><input id="contact" name="contact" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="phone">เบอร์โทร</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx" required></div>
+        <fieldset class="field">
+          <legend>จำนวนคนที่มา</legend>
+          <div class="seg">
+            <input type="radio" name="people" id="p1" value="1" checked><label for="p1">1 คน</label>
+            <input type="radio" name="people" id="p2" value="2"><label for="p2">2 คน</label>
+          </div>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label for="website">website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-brand" type="submit" id="submitBtn">ส่งลงทะเบียน</button>
+        <p class="fine">ใช้ข้อมูลนี้เพื่อติดต่อเรื่องงานนี้เท่านั้น</p>
+        <div class="msg ok" id="msgOk" role="status" hidden><b>ลงทะเบียนแล้ว</b><br>เราได้รับข้อมูลของคุณแล้ว จะแจ้งวัน เวลา และสถานที่ให้ทราบภายหลัง</div>
+        <div class="msg fallback" id="msgFallback" role="status" hidden>
+          ส่งอัตโนมัติไม่ได้ในหน้านี้ คัดลอกข้อมูลแล้วส่งให้ทีมงานทางไลน์ได้เลย
+          <div class="actions"><button type="button" class="btn btn-ghost" id="copyBtn">คัดลอกข้อมูล</button></div>
+        </div>
+      </form>
+      <div class="seats"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>รอบแรก 10 บริษัท · บริษัทละไม่เกิน 2 คน</div>
+    </aside>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">ก่อนและหลังใช้ระบบ</p><h2>เวลาหายไปกับงานพวกนี้</h2></div>
+      <p>งานเอกสารเบาลง มีเวลาขายมากขึ้น</p>
+    </div>
+    <div class="ledger" role="table" aria-label="เปรียบเทียบวิธีทำงานเดิมกับการใช้ระบบ">
+      <div class="row" role="row"><div role="columnheader">เดิม</div><div role="columnheader">ใช้ระบบ</div></div>
+      <div class="row" role="row"><div role="cell">ลูกค้าทักมา แล้วลงชีตใบจองเอง</div><div role="cell">ลูกค้าจองบนเว็บ ใบจองเข้าระบบให้เลย</div></div>
+      <div class="row" role="row"><div role="cell">เปิดไฟล์พิมพ์ใบแจ้งหนี้ใหม่ทุกครั้ง</div><div role="cell">ออกใบแจ้งหนี้และใบเสร็จจากใบจอง</div></div>
+      <div class="row" role="row"><div role="cell">พิมพ์ชื่อตามหน้าพาสปอร์ตทีละคน</div><div role="cell">สแกนพาสปอร์ตทีละหลายเล่ม แล้วโหลดรายชื่อเป็น Excel</div></div>
+      <div class="row" role="row"><div role="cell">สิ้นเดือนนั่งบวกค่าคอมเซล</div><div role="cell">รายงานรวมค่าคอมรายคนให้</div></div>
+    </div>
+    <div class="three">
+      <div><h3>ชื่อตรงตามพาสปอร์ต</h3><p>ระบบอ่านชื่อจากหน้าพาสปอร์ตให้ คุณแค่ตรวจทาน</p></div>
+      <div><h3>ยอดในเอกสารตรงกัน</h3><p>ใบแจ้งหนี้และใบเสร็จใช้ยอดต่อจากใบจอง ไม่ต้องพิมพ์ใหม่</p></div>
+      <div><h3>ตรวจสอบสลิป</h3><p>ระบบเตือนเมื่อไฟล์สลิปมีร่องรอยโปรแกรมแต่งภาพ หรือสลิปเคยใช้แล้ว</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">สิ่งที่จะได้เห็นในงาน</p><h2>ตั้งแต่ลูกค้าจอง จนถึงจ่ายค่าคอม</h2></div>
+      <p>ภาพหน้าจอ เอกสาร และข้อความแจ้งเตือนเป็นรูปแบบจากระบบจริง ชื่อ ทัวร์ และตัวเลขเป็นข้อมูลตัวอย่าง</p>
+    </div>
+
+    <article class="show">
+      <div class="txt"><p class="num">01</p><h3>ลูกค้าเลือกทัวร์และจองเอง</h3><p>หน้าร้านออนไลน์บนโดเมนของคุณ ลูกค้าดูรอบเดินทาง ราคา แล้วกดจองได้เลย</p><p style="margin-top:12px"><b style="color:var(--ink);font-weight:600">มีโปรแกรมจากโฮลเซล</b> ดึงโปรแกรม ราคา และที่นั่งว่างจากโฮลเซลที่เชื่อมต่อได้มาขึ้นเว็บ</p></div>
+      <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="shop" data-alt="หน้าร้านออนไลน์ แสดงทัวร์ญี่ปุ่น ไต้หวัน และสวิตเซอร์แลนด์ พร้อมราคาและปุ่มจองเลย"><img src="https://touragency.clixworks.co/invite/shop.webp" alt="หน้าร้านออนไลน์ แสดงทัวร์ญี่ปุ่น ไต้หวัน และสวิตเซอร์แลนด์ พร้อมราคาและปุ่มจองเลย" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+    </article>
+
+    <article class="show flip">
+      <div class="txt"><p class="num">02</p><h3>ใบจองเข้าระบบ แจ้งเตือนในไลน์</h3><p>ทีมขายเห็นใบจองใหม่ในกลุ่มไลน์ รวมถึงสลิปจากลูกค้าและใบที่เลยกำหนดชำระ</p></div>
+      <div class="line-msg"><span class="who">กลุ่มไลน์ของทีมขาย</span>🛎 <b>ใบจองใหม่จากหน้าเว็บ BK-2026-0007</b><br>ญี่ปุ่น โตเกียว ฟูจิ 5 วัน 3 คืน (JP101) · 30 ม.ค. – 3 ก.พ. 70<br>4 ที่นั่ง · ยอด 115,600 บาท<br>ผู้จอง: คุณตัวอย่าง ใจดี</div>
+    </article>
+
+    <article class="show">
+      <div class="txt"><p class="num">03</p><h3>สแกนพาสปอร์ต ได้รายชื่อผู้เดินทาง</h3><p>ระบบอ่านชื่อจากหน้าพาสปอร์ตมาให้ ทีมงานตรวจทานโดยไม่ต้องพิมพ์ใหม่</p></div>
+      <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="passport" data-alt="หน้าตรวจทานข้อมูลผู้เดินทางที่อ่านจากพาสปอร์ต ชื่อตัวอย่าง SOMCHAI JAIDEE"><img src="https://touragency.clixworks.co/invite/passport.webp" alt="หน้าตรวจทานข้อมูลผู้เดินทางที่อ่านจากพาสปอร์ต ชื่อตัวอย่าง SOMCHAI JAIDEE" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+    </article>
+
+    <article class="show flip">
+      <div class="txt"><p class="num">04</p><h3>ออกใบแจ้งหนี้ และตรวจสอบสลิป</h3><p>ใบเสนอราคา ใบแจ้งหนี้แบ่งงวด ใบเสร็จ และใบส่งมอบงาน ใช้ข้อมูลลูกค้าและยอดชุดเดียวกัน ส่วนสลิปที่มีร่องรอยแต่งภาพหรือเคยใช้แล้ว ระบบจะเตือน</p></div>
+      <div class="stack">
+        <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="invoice" data-alt="ใบแจ้งหนี้จากระบบ ทัวร์ญี่ปุ่น ยอดรวม 115,600 บาท แบ่งชำระมัดจำและส่วนที่เหลือ"><img src="https://touragency.clixworks.co/invite/invoice.webp" alt="ใบแจ้งหนี้จากระบบ ทัวร์ญี่ปุ่น ยอดรวม 115,600 บาท แบ่งชำระมัดจำและส่วนที่เหลือ" loading="lazy"></button></figure>
+        <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="slip" data-alt="ผลตรวจสลิปในระบบ ขึ้นป้ายสลิปน่าจะปลอม เพราะไฟล์มีร่องรอย Photoshop"><img src="https://touragency.clixworks.co/invite/slip.webp" alt="ผลตรวจสลิปในระบบ ขึ้นป้ายสลิปน่าจะปลอม เพราะไฟล์มีร่องรอย Photoshop" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+      </div>
+    </article>
+
+    <article class="show">
+      <div class="txt"><p class="num">05</p><h3>เห็นงานที่ต้องทำของทุกทริป</h3><p>รวมงานที่ครบกำหนดวันนี้ เลยกำหนด และที่กำลังจะถึง เช่น เก็บยอดส่วนที่เหลือ ตามหน้าพาสปอร์ต โอนเงินให้โฮลเซล และส่งใบนัดหมาย</p></div>
+      <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="tasks" data-alt="หน้างานที่ต้องทำ แสดงงานเลยกำหนด 1 งาน ต้องทำวันนี้ 3 งาน และรายการงานของแต่ละทริป"><img src="https://touragency.clixworks.co/invite/tasks.webp" alt="หน้างานที่ต้องทำ แสดงงานเลยกำหนด 1 งาน ต้องทำวันนี้ 3 งาน และรายการงานของแต่ละทริป" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+    </article>
+
+    <article class="show flip">
+      <div class="txt"><p class="num">06</p><h3>รวมค่าคอมมิชั่นให้เซล</h3><p>เห็นว่าใครได้เท่าไร จ่ายแล้วหรือค้างจ่าย แบ่งในทีมได้ และดาวน์โหลดเป็น Excel</p></div>
+      <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="commission" data-alt="หน้าจอรายงานค่าคอมของทีม แสดงยอดรวม จ่ายแล้ว และค้างจ่ายรายคน"><img src="https://touragency.clixworks.co/invite/commission.webp" alt="หน้าจอรายงานค่าคอมของทีม แสดงยอดรวม จ่ายแล้ว และค้างจ่ายรายคน" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+    </article>
+  </div>
+</section>
+
+<section class="block agenda" id="agenda">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">กำหนดการ</p><h2>จบในรอบเดียว</h2></div>
+      <p class="total" aria-label="75 นาที">75<small>นาที</small></p>
+    </div>
+    <div class="tl">
+      <div><b>10 นาที</b><span>ทักทาย เล่าภาพรวม</span></div>
+      <div><b>50 นาที</b><span>พาดูระบบจริง ตั้งแต่ลูกค้าจองจนถึงจ่ายค่าคอม</span></div>
+      <div><b>15 นาที</b><span>ถามตอบ</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="info">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">รายละเอียดงาน</p><h2>ข้อมูลที่ควรรู้ก่อนลงทะเบียน</h2></div>
+      <p>เราจะแจ้งรายละเอียดที่เหลือให้ผู้ลงทะเบียนทุกท่านโดยตรง</p>
+    </div>
+    <dl class="facts" style="margin:0">
+      <div><dt>วัน เวลา และสถานที่</dt><dd>จะแจ้งให้ทราบภายหลัง</dd><span class="chip">รอประกาศ</span></div>
+      <div><dt>รอบแรก</dt><dd>10 บริษัท บริษัทละไม่เกิน 2 คน</dd></div>
+    </dl>
+    <div class="faq">
+      <h2 style="font-size:26px;padding:28px 4px 14px">คำถามที่พบบ่อย</h2>
+      <details><summary>ใครควรมา</summary><p>เจ้าของ หรือคนที่ดูแลใบจองและเอกสารของบริษัท มาด้วยกันสองคนได้</p></details>
+      <details><summary>มีเว็บไซต์อยู่แล้ว ใช้ได้ไหม</summary><p>ได้ มีแพ็กเกจที่ใช้เฉพาะงานหลังบ้าน โดยใช้เว็บเดิมของคุณต่อไป</p></details>
+      <details><summary>ต้องเตรียมอะไรมาบ้าง</summary><p>ไม่ต้องเตรียมอะไร เราสาธิตด้วยร้านตัวอย่างให้ดู ถ้ามีคำถามเรื่องงานของบริษัท จดมาถามในช่วงถามตอบได้</p></details>
+      <details><summary>ที่จอดรถ</summary><p>จะแจ้งพร้อมสถานที่</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>มีเวลาขายมากขึ้น เริ่มจากที่นั่งหนึ่งที่ในรอบแรก</h2>
+    <a class="btn btn-sun" href="#register">ลงทะเบียนร่วมงาน</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">ClixTourAgency · ระบบบริหารจัดการธุรกิจท่องเที่ยว</div></footer>
+
+<div class="sticky-cta"><a class="btn btn-brand" href="#register">ลงทะเบียนร่วมงาน</a></div>
+
+<dialog id="lb"><div class="shell"><button class="x" type="button" id="lbClose">ปิดภาพ</button><img id="lbImg" alt=""></div></dialog>
+
+<script>
+(function(){
+  // Set this to the existing registration endpoint of the live site. Left empty, the form falls back to "copy the data".
+  var ENDPOINT = "";
+  var BASE = "https://touragency.clixworks.co/invite/";
+  var form = document.getElementById("regform");
+  var ok = document.getElementById("msgOk");
+  var fb = document.getElementById("msgFallback");
+  var btn = document.getElementById("submitBtn");
+  var summary = "";
+
+  function collect(){
+    var d = new FormData(form);
+    return {company:(d.get("company")||"").trim(), contact:(d.get("contact")||"").trim(), phone:(d.get("phone")||"").trim(), people:d.get("people"), website:d.get("website")||""};
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    ok.hidden = true; fb.hidden = true;
+    var v = collect();
+    var bad = ["company","contact","phone"].filter(function(k){return !v[k];});
+    form.querySelectorAll("input[type=text],input[type=tel]").forEach(function(i){i.removeAttribute("aria-invalid");});
+    if(bad.length){
+      var first = document.getElementById(bad[0]);
+      bad.forEach(function(k){document.getElementById(k).setAttribute("aria-invalid","true");});
+      first.focus(); return;
+    }
+    if(v.website){ ok.hidden = false; return; }
+    summary = "ลงทะเบียนร่วมงาน ClixTourAgency\nบริษัท: "+v.company+"\nผู้ติดต่อ: "+v.contact+"\nเบอร์โทร: "+v.phone+"\nจำนวนคนที่มา: "+v.people+" คน";
+    if(!ENDPOINT){ fb.hidden = false; return; }
+    btn.disabled = true; btn.textContent = "กำลังส่ง...";
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); ok.hidden = false; form.reset(); })
+      .catch(function(){ fb.hidden = false; })
+      .finally(function(){ btn.disabled = false; btn.textContent = "ส่งลงทะเบียน"; });
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var b = this;
+    function done(t){ b.textContent = t; setTimeout(function(){ b.textContent = "คัดลอกข้อมูล"; }, 2000); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(summary).then(function(){done("คัดลอกแล้ว");}, function(){done("คัดลอกไม่ได้");}); }
+    else { done("คัดลอกไม่ได้"); }
+  });
+
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg");
+  document.querySelectorAll("button.zoom").forEach(function(z){
+    z.addEventListener("click", function(){
+      lbImg.src = BASE + z.dataset.img + ".webp"; lbImg.alt = z.dataset.alt || "";
+      if(lb.showModal) lb.showModal(); else lb.setAttribute("open","");
+    });
+  });
+  document.getElementById("lbClose").addEventListener("click", function(){ lb.close(); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) lb.close(); });
+})();
+</script>
+</body>
+</html>

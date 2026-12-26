@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เชิญร่วมงาน ClixTourAgency</title>
+<meta name="description" content="งานสาธิตระบบบริหารจัดการธุรกิจท่องเที่ยว ClixTourAgency รอบแรก 10 บริษัท ลงทะเบียนได้ที่นี่">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* Layout idea: airy light canvas with soft colour glows, floating glass nav, pill buttons, big rounded surfaces, app-window frames for screenshots. */
+:root{
+  --bg:#fafaff;
+  --ink:#14142b;
+  --ink-soft:#5a5d78;
+  --surface:#ffffff;
+  --brand:#4a3df0;
+  --brand-2:#8b6cff;
+  --glow-sun:#ffc21a;
+  --sun-deep:#ff8a1f;
+  --line:#e6e8f5;
+  --ok:#0f8a5f;
+  --display:"Anuphan","IBM Plex Sans Thai",system-ui,sans-serif;
+  --body:"IBM Plex Sans Thai","Anuphan",system-ui,sans-serif;
+  --shadow:0 18px 50px -18px rgba(40,34,140,.28);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--body);letter-spacing:.06em;color:var(--brand);background:rgba(74,61,240,.08);padding:8px 14px;border-radius:99px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(74,61,240,.18)}
+.grad{background:linear-gradient(100deg,var(--brand) 0%,var(--brand-2) 55%,#ff9d2e 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* floating glass nav */
+.bar{position:sticky;top:14px;z-index:30;margin-top:14px}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 10px 0 24px;background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.9);border-radius:99px;box-shadow:0 10px 40px -14px rgba(40,34,140,.25)}
+.logo{font:700 21px var(--display);letter-spacing:-.01em;text-decoration:none}
+.logo b{color:var(--brand)}
+.logo span{font-weight:500}
+.navlinks{display:flex;gap:26px;font:500 15px var(--body)}
+.navlinks a{text-decoration:none;color:var(--ink-soft)}
+.navlinks a:hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:99px;padding:13px 26px;font:600 16px var(--body);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn-sun{background:linear-gradient(135deg,var(--glow-sun),var(--sun-deep));color:#2a1700;box-shadow:0 10px 24px -8px rgba(255,138,31,.7)}
+.btn-sun:hover{transform:translateY(-2px);box-shadow:0 16px 30px -8px rgba(255,138,31,.75)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(20,20,43,.6)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn .arr{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);font-size:14px}
+.btn-sun .arr{background:rgba(42,23,0,.12)}
+.btn:active{transform:translateY(0)}
+
+/* hero */
+.hero{position:relative;padding:64px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-120px 0 auto 0;height:760px;background:
+  radial-gradient(520px 340px at 12% 20%,rgba(139,108,255,.28),transparent 70%),
+  radial-gradient(480px 320px at 88% 12%,rgba(255,194,26,.30),transparent 70%),
+  radial-gradient(420px 300px at 60% 70%,rgba(74,61,240,.14),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0 0 auto 0;height:620px;background-image:linear-gradient(180deg,rgba(250,250,255,0) 0,var(--bg) 96%),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:100% 100%,56px 56px,56px 56px;opacity:.7;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:start}
+.hero h1{font-size:clamp(38px,5.6vw,68px);letter-spacing:-.02em;margin:22px 0 20px}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink-soft);max-width:34em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.pair figure{margin:0;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:var(--line);box-shadow:var(--shadow);border:4px solid #fff}
+.pair figure:last-child{transform:translateY(22px)}
+.pair img{width:100%;height:100%;object-fit:cover}
+.pair figcaption{position:absolute;left:12px;bottom:12px;padding:7px 14px;font:600 14px var(--body);background:rgba(20,20,43,.82);backdrop-filter:blur(8px);color:#fff;border-radius:99px}
+.pair figure:last-child figcaption{background:linear-gradient(135deg,var(--glow-sun),var(--sun-deep));color:#2a1700}
+
+/* registration card with moving glow edge */
+.reg{position:sticky;top:104px;border-radius:32px;padding:3px;background:conic-gradient(from var(--a,0deg),var(--brand),var(--brand-2),var(--glow-sun),var(--sun-deep),var(--brand));box-shadow:0 30px 70px -24px rgba(74,61,240,.5);animation:spin 8s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.reg .in{background:rgba(255,255,255,.96);border-radius:29px;padding:30px}
+.reg h2{font-size:25px}
+.reg .sub{color:var(--ink-soft);font-size:15px;margin:6px 0 22px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label,.field legend{font:600 14px var(--body);padding:0}
+.field input[type=text],.field input[type=tel]{width:100%;font:400 17px var(--body);padding:14px 18px;border:1.5px solid var(--line);border-radius:16px;background:#f7f8fe;color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s}
+.field input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(74,61,240,.14)}
+.field input[aria-invalid=true]{border-color:#e5484d;background:#fff5f5}
+fieldset.field{border:0;margin:0 0 18px;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f0f1fb;padding:5px;border-radius:99px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;border-radius:99px;padding:10px 0;font:500 16px var(--body);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.seg input:checked+label{background:#fff;color:var(--brand);font-weight:600;box-shadow:0 4px 12px -4px rgba(40,34,140,.35)}
+.seg input:focus-visible+label{outline:3px solid var(--brand);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.reg .btn{width:100%;padding:16px 22px;font-size:17px}
+.fine{font-size:13px;color:var(--ink-soft);margin-top:12px;text-align:center}
+.msg{margin-top:14px;font-size:15px}
+.msg[hidden]{display:none}
+.msg.ok{background:#e4f6ee;padding:14px 16px;border-radius:16px}
+.msg.fallback{background:#fff4d6;padding:14px 16px;border-radius:16px}
+.msg .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg .btn{width:auto;padding:9px 18px;font-size:15px}
+.seats{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink-soft)}
+.dots{display:flex;gap:4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--glow-sun),var(--sun-deep))}
+
+/* sections */
+section.block{padding:92px 0;position:relative}
+.head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:end;margin-bottom:48px}
+.head h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.015em;margin-top:16px}
+.head p{color:var(--ink-soft)}
+
+/* comparison */
+.ledger{display:grid;gap:12px}
+.ledger .row{display:grid;grid-template-columns:1fr 56px 1fr;align-items:stretch;gap:0}
+.ledger .row>div{padding:20px 26px;display:flex;align-items:center}
+.ledger .old{background:#f0f1f8;border-radius:22px 0 0 22px;color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(20,20,43,.25)}
+.ledger .mid{padding:0!important;justify-content:center;background:linear-gradient(90deg,#f0f1f8 0 50%,#fff 50% 100%);color:var(--brand);font-weight:700}
+.ledger .new{background:#fff;border:1.5px solid rgba(74,61,240,.22);border-left:0;border-radius:0 22px 22px 0;font-weight:500;box-shadow:var(--shadow)}
+.ledger .mid span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:16px;box-shadow:0 6px 14px -4px rgba(74,61,240,.6)}
+.ledger .hd{font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:0 8px}
+.ledger .hd .row>div{padding:4px 26px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.three>div{padding:28px;border-radius:26px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.three .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,rgba(74,61,240,.14),rgba(139,108,255,.2));color:var(--brand);font:700 18px var(--display);margin-bottom:14px}
+.three h3{font-size:19px;margin-bottom:6px}
+.three p{font-size:15.5px;color:var(--ink-soft)}
+
+/* showcase */
+.show{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;padding:36px 0}
+.show.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.show.flip .txt{order:2}
+.num{display:inline-grid;place-items:center;min-width:48px;height:32px;padding:0 14px;border-radius:99px;font:700 14px var(--display);color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));margin-bottom:16px;box-shadow:0 8px 18px -6px rgba(74,61,240,.6)}
+.show h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.01em;margin-bottom:12px}
+.show .txt p{color:var(--ink-soft);max-width:30em}
+.win{margin:0;background:var(--surface);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);position:relative}
+.win::before{content:"";position:absolute;inset:-40px;background:radial-gradient(closest-side,rgba(139,108,255,.18),transparent);z-index:-1}
+.win .chrome{display:flex;align-items:center;gap:7px;padding:12px 18px;background:linear-gradient(#fff,#f4f5fc);border-bottom:1px solid var(--line)}
+.win .chrome i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}
+.win .chrome i:nth-child(2){background:#ffc21a}
+.win .chrome i:nth-child(3){background:#2fcf8b}
+.win button.zoom{all:unset;display:block;cursor:zoom-in;width:100%}
+.win img{width:100%;height:auto}
+.win .zoom-hint{display:block;padding:10px 18px;font:500 13px var(--body);color:var(--ink-soft);border-top:1px solid var(--line);background:#fff}
+.stack{display:grid;gap:18px}
+.line-msg{background:linear-gradient(160deg,#e7f8e1,#d3efcb);border-radius:8px 26px 26px 26px;padding:22px 24px;font-size:15.5px;line-height:1.65;max-width:480px;box-shadow:var(--shadow)}
+.line-msg .who{font:600 13px var(--body);color:#2f6a2b;margin-bottom:8px;display:block}
+.line-msg b{font-weight:600}
+
+/* agenda */
+.agenda-wrap{background:#14142b;color:#fff;border-radius:44px;padding:64px 0;margin:0 14px;position:relative;overflow:hidden}
+.agenda-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 85% 0,rgba(139,108,255,.45),transparent 70%),radial-gradient(420px 280px at 0 100%,rgba(255,194,26,.22),transparent 70%)}
+.agenda-wrap .wrap{position:relative}
+.agenda-wrap .eyebrow{color:#fff;background:rgba(255,255,255,.1)}
+.agenda-wrap .eyebrow::before{background:var(--glow-sun);box-shadow:0 0 0 4px rgba(255,194,26,.25)}
+.agenda-wrap .head p{color:#b9bbd6}
+.total{font:700 clamp(64px,10vw,120px)/.9 var(--display);letter-spacing:-.03em;background:linear-gradient(120deg,#fff,var(--glow-sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.total small{font:600 22px var(--body);letter-spacing:0;margin-left:8px;-webkit-text-fill-color:var(--glow-sun)}
+.tl{display:grid;grid-template-columns:10fr 50fr 15fr;gap:10px;margin-top:24px}
+.tl>div{padding:22px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.tl>div:nth-child(2){background:linear-gradient(135deg,rgba(74,61,240,.55),rgba(139,108,255,.35))}
+.tl b{font:700 clamp(24px,3vw,36px)/1 var(--display);display:block}
+.tl span{display:block;margin-top:10px;font-size:15.5px;color:#d5d6ea}
+
+/* info + faq */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:0}
+.facts>div{padding:30px;border-radius:28px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.facts dt{font:600 13px var(--body);letter-spacing:.06em;color:var(--ink-soft)}
+.facts dd{margin:10px 0 0;font:700 24px/1.35 var(--display)}
+.chip{display:inline-block;margin-top:12px;font:600 13px var(--body);padding:5px 12px;border-radius:99px;background:linear-gradient(135deg,var(--glow-sun),var(--sun-deep));color:#2a1700}
+.faq{margin-top:40px;display:grid;gap:10px}
+.faq h2{font-size:26px;margin-bottom:8px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:box-shadow .2s}
+.faq details[open]{box-shadow:var(--shadow);border-color:rgba(74,61,240,.25)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 26px;font:600 18px var(--display);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:rgba(74,61,240,.1);color:var(--brand);font:500 22px/1 var(--body);transition:transform .25s,background .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq p{padding:0 26px 22px;color:var(--ink-soft);max-width:42em}
+
+/* closing */
+.closing{margin:40px 14px 0;border-radius:44px;background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;padding:72px 0;position:relative;overflow:hidden}
+.closing::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,194,26,.7),transparent)}
+.closing .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.closing h2{font-size:clamp(28px,4vw,46px);max-width:16em}
+footer{padding:32px 0 100px;font-size:14px;color:var(--ink-soft)}
+
+/* floating action buttons */
+.fab{position:fixed;right:18px;bottom:20px;z-index:40;display:grid;gap:10px}
+.fab a,.fab button{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px -8px rgba(20,20,43,.45);transition:transform .2s}
+.fab a:hover,.fab button:hover{transform:translateY(-3px)}
+.fab .reg-fab{background:linear-gradient(135deg,var(--glow-sun),var(--sun-deep));color:#2a1700;font:700 12px var(--display);line-height:1.1;text-align:center}
+.fab .top{background:var(--ink);color:#fff;font-size:20px}
+.sticky-cta{display:none}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
+dialog::backdrop{background:rgba(20,20,43,.82);backdrop-filter:blur(6px)}
+dialog .shell{position:relative;background:#fff;border-radius:28px;padding:16px}
+dialog img{width:100%;height:auto;max-height:82vh;object-fit:contain;border-radius:16px}
+dialog .x{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:9px 18px;font:600 14px var(--body);cursor:pointer}
+
+
+/* scroll animation: only active once JS adds html.anim, so the page is fully visible without it */
+html.anim .rv{opacity:0;transform:translate3d(0,48px,0) scale(.98);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .8s ease;transition-delay:var(--d,0s);will-change:transform,opacity}
+html.anim .rv.from-l{transform:translate3d(-70px,0,0)}
+html.anim .rv.from-r{transform:translate3d(70px,0,0)}
+html.anim .rv.zoom{transform:scale(.88)}
+html.anim .rv.on{opacity:1;transform:none;filter:none}
+.pair figure:first-child{animation:floaty 7s ease-in-out infinite}
+.pair figure:last-child{animation:floaty2 8s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floaty2{0%,100%{transform:translateY(22px)}50%{transform:translateY(10px)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(36px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+html.anim .hero .eyebrow,html.anim .hero h1,html.anim .hero .lead,html.anim .hero .cta-row,html.anim .hero .pair,html.anim .reg{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+html.anim .hero h1{animation-delay:.1s}
+html.anim .hero .lead{animation-delay:.22s}
+html.anim .hero .cta-row{animation-delay:.34s}
+html.anim .hero .pair{animation-delay:.46s}
+html.anim .reg{animation:heroIn .9s .3s cubic-bezier(.2,.7,.2,1) both,spin 8s linear infinite}
+.hero::before{animation:drift 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(3%,14px,0)}}
+.total{display:inline-block}
+.bar .wrap{transition:box-shadow .3s,background .3s}
+.bar.stuck .wrap{background:rgba(255,255,255,.92);box-shadow:0 14px 44px -12px rgba(40,34,140,.35)}
+@media (max-width:960px){
+  .navlinks{display:none}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .pair figure:last-child{transform:none}
+  .reg{position:static}
+  .head{grid-template-columns:minmax(0,1fr);gap:14px}
+  .show,.show.flip{grid-template-columns:minmax(0,1fr);gap:26px}
+  .show.flip .txt{order:0}
+  .three{grid-template-columns:minmax(0,1fr)}
+  .fab{display:none}
+  .sticky-cta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30}
+  .sticky-cta .btn{width:100%;box-shadow:0 14px 30px -8px rgba(255,138,31,.7)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section.block{padding:60px 0}
+  .hero{padding:36px 0 56px}
+  .ledger .row{grid-template-columns:1fr 40px 1fr}
+  .ledger .row>div{padding:14px 14px;font-size:14.5px}
+  .ledger .hd .row>div{padding:4px 14px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:1fr}
+  .reg .in{padding:22px}
+  .agenda-wrap,.closing{border-radius:32px;margin-inline:8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}html.anim .rv{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>Clix</b><span>TourAgency</span></a>
+    <nav class="navlinks" aria-label="เมนู"><a href="#why">ก่อน–หลังใช้ระบบ</a><a href="#demo">สิ่งที่จะได้เห็น</a><a href="#agenda">กำหนดการ</a><a href="#info">คำถามที่พบบ่อย</a></nav>
+    <a class="btn btn-sun" href="#register">ลงทะเบียน</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">งานสาธิตระบบ · รอบแรก 10 บริษัท</p>
+      <h1>วันนี้หมดไปกับ<span class="grad">การขาย</span>หรือการแก้เอกสาร?</h1>
+      <p class="lead">มีเวลาโทรและแชทกับลูกค้ามากขึ้น เรามาแนะนำระบบบริหารจัดการธุรกิจท่องเที่ยวที่ทำให้งานเอกสารเบาลง</p>
+      <div class="cta-row"><a class="btn btn-sun" href="#register">ลงทะเบียนร่วมงาน <span class="arr">↗</span></a><a class="btn btn-ghost" href="#demo">ดูว่าจะได้เห็นอะไร</a></div>
+      <div class="pair">
+        <figure><img src="https://touragency.clixworks.co/invite/before.webp" alt="เจ้าของเอเจนซี่นั่งเครียดหน้าคอมตอนกลางคืน กองเอกสารสูง มีสายลูกค้าโทรเข้า" width="864" height="606"><figcaption>ติดอยู่กับเอกสาร</figcaption></figure>
+        <figure><img src="https://touragency.clixworks.co/invite/after.webp" alt="คนเดียวกันจูงมือลูกเดินห้าง พร้อมคุยโทรศัพท์" width="863" height="606"><figcaption>มีเวลาให้ลูก และยังขายได้</figcaption></figure>
+      </div>
+    </div>
+
+    <aside class="reg" id="register" aria-labelledby="reg-title"><div class="in">
+      <h2 id="reg-title">ลงทะเบียนร่วมงาน</h2>
+      <p class="sub">กรอก 4 ช่อง ใช้เวลาไม่ถึงนาที</p>
+      <form id="regform" novalidate>
+        <div class="field"><label for="company">ชื่อบริษัท</label><input id="company" name="company" type="text" autocomplete="organization" required></div>
+        <div class="field"><label for="contact">ชื่อผู้ติดต่อ</label><input id="contact" name="contact" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="phone">เบอร์โทร</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx" required></div>
+        <fieldset class="field">
+          <legend>จำนวนคนที่มา</legend>
+          <div class="seg">
+            <input type="radio" name="people" id="p1" value="1" checked><label for="p1">1 คน</label>
+            <input type="radio" name="people" id="p2" value="2"><label for="p2">2 คน</label>
+          </div>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label for="website">website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-dark" type="submit" id="submitBtn">ส่งลงทะเบียน <span class="arr">↗</span></button>
+        <p class="fine">ใช้ข้อมูลนี้เพื่อติดต่อเรื่องงานนี้เท่านั้น</p>
+        <div class="msg ok" id="msgOk" role="status" hidden><b>ลงทะเบียนแล้ว</b><br>เราได้รับข้อมูลของคุณแล้ว จะแจ้งวัน เวลา และสถานที่ให้ทราบภายหลัง</div>
+        <div class="msg fallback" id="msgFallback" role="status" hidden>
+          ส่งอัตโนมัติไม่ได้ในหน้านี้ คัดลอกข้อมูลแล้วส่งให้ทีมงานทางไลน์ได้เลย
+          <div class="actions"><button type="button" class="btn btn-ghost" id="copyBtn">คัดลอกข้อมูล</button></div>
+        </div>
+      </form>
+      <div class="seats"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>รอบแรก 10 บริษัท · บริษัทละไม่เกิน 2 คน</div>
+    </div></aside>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">ก่อนและหลังใช้ระบบ</p><h2>เวลาหายไปกับงานพวกนี้</h2></div>
+      <p>งานเอกสารเบาลง มีเวลาขายมากขึ้น</p>
+    </div>
+    <div class="ledger" aria-label="เปรียบเทียบวิธีทำงานเดิมกับการใช้ระบบ">
+      <div class="hd"><div class="row"><div>เดิม</div><div></div><div>ใช้ระบบ</div></div></div>
+      <div class="row"><div class="old">ลูกค้าทักมา แล้วลงชีตใบจองเอง</div><div class="mid"><span aria-hidden="true">→</span></div><div class="new">ลูกค้าจองบนเว็บ ใบจองเข้าระบบให้เลย</div></div>
+      <div class="row"><div class="old">เปิดไฟล์พิมพ์ใบแจ้งหนี้ใหม่ทุกครั้ง</div><div class="mid"><span aria-hidden="true">→</span></div><div class="new">ออกใบแจ้งหนี้และใบเสร็จจากใบจอง</div></div>
+      <div class="row"><div class="old">พิมพ์ชื่อตามหน้าพาสปอร์ตทีละคน</div><div class="mid"><span aria-hidden="true">→</span></div><div class="new">สแกนพาสปอร์ตทีละหลายเล่ม แล้วโหลดรายชื่อเป็น Excel</div></div>
+      <div class="row"><div class="old">สิ้นเดือนนั่งบวกค่าคอมเซล</div><div class="mid"><span aria-hidden="true">→</span></div><div class="new">รายงานรวมค่าคอมรายคนให้</div></div>
+    </div>
+    <div class="three">
+      <div><span class="ic" aria-hidden="true">01</span><h3>ชื่อตรงตามพาสปอร์ต</h3><p>ระบบอ่านชื่อจากหน้าพาสปอร์ตให้ คุณแค่ตรวจทาน</p></div>
+      <div><span class="ic" aria-hidden="true">02</span><h3>ยอดในเอกสารตรงกัน</h3><p>ใบแจ้งหนี้และใบเสร็จใช้ยอดต่อจากใบจอง ไม่ต้องพิมพ์ใหม่</p></div>
+      <div><span class="ic" aria-hidden="true">03</span><h3>ตรวจสอบสลิป</h3><p>ระบบเตือนเมื่อไฟล์สลิปมีร่องรอยโปรแกรมแต่งภาพ หรือสลิปเคยใช้แล้ว</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">สิ่งที่จะได้เห็นในงาน</p><h2>ตั้งแต่ลูกค้าจอง จนถึงจ่ายค่าคอม</h2></div>
+      <p>ภาพหน้าจอ เอกสาร และข้อความแจ้งเตือนเป็นรูปแบบจากระบบจริง ชื่อ ทัวร์ และตัวเลขเป็นข้อมูลตัวอย่าง</p>
+    </div>
+
+    <article class="show">
+      <div class="txt"><span class="num">01</span><h3>ลูกค้าเลือกทัวร์และจองเอง</h3><p>หน้าร้านออนไลน์บนโดเมนของคุณ ลูกค้าดูรอบเดินทาง ราคา แล้วกดจองได้เลย</p><p style="margin-top:12px"><b style="color:var(--ink);font-weight:600">มีโปรแกรมจากโฮลเซล</b> ดึงโปรแกรม ราคา และที่นั่งว่างจากโฮลเซลที่เชื่อมต่อได้มาขึ้นเว็บ</p></div>
+      <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="shop" data-alt="หน้าร้านออนไลน์ แสดงทัวร์ญี่ปุ่น ไต้หวัน และสวิตเซอร์แลนด์ พร้อมราคาและปุ่มจองเลย"><img src="https://touragency.clixworks.co/invite/shop.webp" alt="หน้าร้านออนไลน์ แสดงทัวร์ญี่ปุ่น ไต้หวัน และสวิตเซอร์แลนด์ พร้อมราคาและปุ่มจองเลย" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+    </article>
+
+    <article class="show flip">
+      <div class="txt"><span class="num">02</span><h3>ใบจองเข้าระบบ แจ้งเตือนในไลน์</h3><p>ทีมขายเห็นใบจองใหม่ในกลุ่มไลน์ รวมถึงสลิปจากลูกค้าและใบที่เลยกำหนดชำระ</p></div>
+      <div class="line-msg"><span class="who">กลุ่มไลน์ของทีมขาย</span>🛎 <b>ใบจองใหม่จากหน้าเว็บ BK-2026-0007</b><br>ญี่ปุ่น โตเกียว ฟูจิ 5 วัน 3 คืน (JP101) · 30 ม.ค. – 3 ก.พ. 70<br>4 ที่นั่ง · ยอด 115,600 บาท<br>ผู้จอง: คุณตัวอย่าง ใจดี</div>
+    </article>
+
+    <article class="show">
+      <div class="txt"><span class="num">03</span><h3>สแกนพาสปอร์ต ได้รายชื่อผู้เดินทาง</h3><p>ระบบอ่านชื่อจากหน้าพาสปอร์ตมาให้ ทีมงานตรวจทานโดยไม่ต้องพิมพ์ใหม่</p></div>
+      <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="passport" data-alt="หน้าตรวจทานข้อมูลผู้เดินทางที่อ่านจากพาสปอร์ต ชื่อตัวอย่าง SOMCHAI JAIDEE"><img src="https://touragency.clixworks.co/invite/passport.webp" alt="หน้าตรวจทานข้อมูลผู้เดินทางที่อ่านจากพาสปอร์ต ชื่อตัวอย่าง SOMCHAI JAIDEE" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+    </article>
+
+    <article class="show flip">
+      <div class="txt"><span class="num">04</span><h3>ออกใบแจ้งหนี้ และตรวจสอบสลิป</h3><p>ใบเสนอราคา ใบแจ้งหนี้แบ่งงวด ใบเสร็จ และใบส่งมอบงาน ใช้ข้อมูลลูกค้าและยอดชุดเดียวกัน ส่วนสลิปที่มีร่องรอยแต่งภาพหรือเคยใช้แล้ว ระบบจะเตือน</p></div>
+      <div class="stack">
+        <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="invoice" data-alt="ใบแจ้งหนี้จากระบบ ทัวร์ญี่ปุ่น ยอดรวม 115,600 บาท แบ่งชำระมัดจำและส่วนที่เหลือ"><img src="https://touragency.clixworks.co/invite/invoice.webp" alt="ใบแจ้งหนี้จากระบบ ทัวร์ญี่ปุ่น ยอดรวม 115,600 บาท แบ่งชำระมัดจำและส่วนที่เหลือ" loading="lazy"></button></figure>
+        <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="slip" data-alt="ผลตรวจสลิปในระบบ ขึ้นป้ายสลิปน่าจะปลอม เพราะไฟล์มีร่องรอย Photoshop"><img src="https://touragency.clixworks.co/invite/slip.webp" alt="ผลตรวจสลิปในระบบ ขึ้นป้ายสลิปน่าจะปลอม เพราะไฟล์มีร่องรอย Photoshop" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+      </div>
+    </article>
+
+    <article class="show">
+      <div class="txt"><span class="num">05</span><h3>เห็นงานที่ต้องทำของทุกทริป</h3><p>รวมงานที่ครบกำหนดวันนี้ เลยกำหนด และที่กำลังจะถึง เช่น เก็บยอดส่วนที่เหลือ ตามหน้าพาสปอร์ต โอนเงินให้โฮลเซล และส่งใบนัดหมาย</p></div>
+      <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="tasks" data-alt="หน้างานที่ต้องทำ แสดงงานเลยกำหนด 1 งาน ต้องทำวันนี้ 3 งาน และรายการงานของแต่ละทริป"><img src="https://touragency.clixworks.co/invite/tasks.webp" alt="หน้างานที่ต้องทำ แสดงงานเลยกำหนด 1 งาน ต้องทำวันนี้ 3 งาน และรายการงานของแต่ละทริป" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+    </article>
+
+    <article class="show flip">
+      <div class="txt"><span class="num">06</span><h3>รวมค่าคอมมิชั่นให้เซล</h3><p>เห็นว่าใครได้เท่าไร จ่ายแล้วหรือค้างจ่าย แบ่งในทีมได้ และดาวน์โหลดเป็น Excel</p></div>
+      <figure class="win" style="margin:0"><div class="chrome"><i></i><i></i><i></i></div><button class="zoom" data-img="commission" data-alt="หน้าจอรายงานค่าคอมของทีม แสดงยอดรวม จ่ายแล้ว และค้างจ่ายรายคน"><img src="https://touragency.clixworks.co/invite/commission.webp" alt="หน้าจอรายงานค่าคอมของทีม แสดงยอดรวม จ่ายแล้ว และค้างจ่ายรายคน" loading="lazy"></button><span class="zoom-hint">แตะเพื่อขยายภาพ</span></figure>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="agenda" style="padding-block:40px">
+  <div class="agenda-wrap"><div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">กำหนดการ</p><h2>จบในรอบเดียว</h2></div>
+      <p class="total" aria-label="75 นาที">75<small>นาที</small></p>
+    </div>
+    <div class="tl">
+      <div><b>10 นาที</b><span>ทักทาย เล่าภาพรวม</span></div>
+      <div><b>50 นาที</b><span>พาดูระบบจริง ตั้งแต่ลูกค้าจองจนถึงจ่ายค่าคอม</span></div>
+      <div><b>15 นาที</b><span>ถามตอบ</span></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="block" id="info">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">รายละเอียดงาน</p><h2>ข้อมูลที่ควรรู้ก่อนลงทะเบียน</h2></div>
+      <p>เราจะแจ้งรายละเอียดที่เหลือให้ผู้ลงทะเบียนทุกท่านโดยตรง</p>
+    </div>
+    <dl class="facts">
+      <div><dt>วัน เวลา และสถานที่</dt><dd>จะแจ้งให้ทราบภายหลัง</dd><span class="chip">รอประกาศ</span></div>
+      <div><dt>รอบแรก</dt><dd>10 บริษัท บริษัทละไม่เกิน 2 คน</dd></div>
+    </dl>
+    <div class="faq">
+      <h2>คำถามที่พบบ่อย</h2>
+      <details><summary>ใครควรมา</summary><p>เจ้าของ หรือคนที่ดูแลใบจองและเอกสารของบริษัท มาด้วยกันสองคนได้</p></details>
+      <details><summary>มีเว็บไซต์อยู่แล้ว ใช้ได้ไหม</summary><p>ได้ มีแพ็กเกจที่ใช้เฉพาะงานหลังบ้าน โดยใช้เว็บเดิมของคุณต่อไป</p></details>
+      <details><summary>ต้องเตรียมอะไรมาบ้าง</summary><p>ไม่ต้องเตรียมอะไร เราสาธิตด้วยร้านตัวอย่างให้ดู ถ้ามีคำถามเรื่องงานของบริษัท จดมาถามในช่วงถามตอบได้</p></details>
+      <details><summary>ที่จอดรถ</summary><p>จะแจ้งพร้อมสถานที่</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>มีเวลาขายมากขึ้น เริ่มจากที่นั่งหนึ่งที่ในรอบแรก</h2>
+    <a class="btn btn-sun" href="#register">ลงทะเบียนร่วมงาน <span class="arr">↗</span></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">ClixTourAgency · ระบบบริหารจัดการธุรกิจท่องเที่ยว</div></footer>
+
+<div class="sticky-cta"><a class="btn btn-sun" href="#register">ลงทะเบียนร่วมงาน <span class="arr">↗</span></a></div>
+<div class="fab"><a class="reg-fab" href="#register" aria-label="ลงทะเบียนร่วมงาน">ลง<br>ทะเบียน</a><button class="top" type="button" aria-label="กลับขึ้นด้านบน" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button></div>
+
+<dialog id="lb"><div class="shell"><button class="x" type="button" id="lbClose">ปิดภาพ</button><img id="lbImg" alt=""></div></dialog>
+
+<script>
+(function(){
+  // Set this to the existing registration endpoint of the live site. Left empty, the form falls back to "copy the data".
+  var ENDPOINT = "";
+  var BASE = "https://touragency.clixworks.co/invite/";
+  var form = document.getElementById("regform");
+  var ok = document.getElementById("msgOk");
+  var fb = document.getElementById("msgFallback");
+  var btn = document.getElementById("submitBtn");
+  var summary = "";
+
+  function collect(){
+    var d = new FormData(form);
+    return {company:(d.get("company")||"").trim(), contact:(d.get("contact")||"").trim(), phone:(d.get("phone")||"").trim(), people:d.get("people"), website:d.get("website")||""};
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    ok.hidden = true; fb.hidden = true;
+    var v = collect();
+    var bad = ["company","contact","phone"].filter(function(k){return !v[k];});
+    form.querySelectorAll("input[type=text],input[type=tel]").forEach(function(i){i.removeAttribute("aria-invalid");});
+    if(bad.length){
+      var first = document.getElementById(bad[0]);
+      bad.forEach(function(k){document.getElementById(k).setAttribute("aria-invalid","true");});
+      first.focus(); return;
+    }
+    if(v.website){ ok.hidden = false; return; }
+    summary = "ลงทะเบียนร่วมงาน ClixTourAgency\nบริษัท: "+v.company+"\nผู้ติดต่อ: "+v.contact+"\nเบอร์โทร: "+v.phone+"\nจำนวนคนที่มา: "+v.people+" คน";
+    if(!ENDPOINT){ fb.hidden = false; return; }
+    btn.disabled = true; btn.textContent = "กำลังส่ง...";
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); ok.hidden = false; form.reset(); })
+      .catch(function(){ fb.hidden = false; })
+      .finally(function(){ btn.disabled = false; btn.textContent = "ส่งลงทะเบียน"; });
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var b = this;
+    function done(t){ b.textContent = t; setTimeout(function(){ b.textContent = "คัดลอกข้อมูล"; }, 2000); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(summary).then(function(){done("คัดลอกแล้ว");}, function(){done("คัดลอกไม่ได้");}); }
+    else { done("คัดลอกไม่ได้"); }
+  });
+
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg");
+  document.querySelectorAll("button.zoom").forEach(function(z){
+    z.addEventListener("click", function(){
+      lbImg.src = BASE + z.dataset.img + ".webp"; lbImg.alt = z.dataset.alt || "";
+      if(lb.showModal) lb.showModal(); else lb.setAttribute("open","");
+    });
+  });
+  document.getElementById("lbClose").addEventListener("click", function(){ lb.close(); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) lb.close(); });
+})();
+
+  // scroll-in animation
+  (function(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduce || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("anim");
+    function add(sel, cls, step){
+      document.querySelectorAll(sel).forEach(function(el,i){
+        el.classList.add("rv"); if(cls) el.classList.add(cls);
+        el.style.setProperty("--d", ((step||0)*(i%6)).toFixed(2)+"s");
+      });
+    }
+    add(".head > *", "", .12);
+    add(".ledger .row:not(.hd .row)", "from-l", .1);
+    add(".three > div", "", .12);
+    add(".show:not(.flip) .txt", "from-l");
+    add(".show.flip .txt", "from-r");
+    add(".show:not(.flip) .win, .show:not(.flip) .stack", "from-r");
+    add(".show.flip .win, .show.flip .stack, .line-msg", "from-l");
+    add(".agenda-wrap", "zoom");
+    add(".tl > div", "", .14);
+    add(".facts > div", "", .14);
+    add(".faq > *", "", .08);
+    add(".closing .wrap > *", "", .15);
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target);} });
+    },{threshold:.12, rootMargin:"0px 0px -6% 0px"});
+    document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+    // nav shadow once scrolled
+    var bar = document.querySelector(".bar");
+    window.addEventListener("scroll", function(){ bar.classList.toggle("stuck", window.scrollY>20); }, {passive:true});
+    // gentle parallax on the hero glow and photos
+    var hero = document.querySelector(".hero"), pics = document.querySelectorAll(".pair figure");
+    window.addEventListener("scroll", function(){
+      var y = Math.min(window.scrollY, 700);
+      hero.style.setProperty("--py", (y*.12)+"px");
+    }, {passive:true});
+  })();
+</script>
+</body>
+</html>
